@@ -28,7 +28,15 @@ const User = db.define('User', {
         type: DataTypes.STRING,
         allowNull: false
     },
-    // TODO: Add role field (employee, manager, admin)
+    // New role field
+    role: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        defaultValue: 'employee',
+        validate: {
+            isIn: [['employee', 'manager', 'admin']] // must be one of these
+        }
+    }
 });
 
 // Project Model
@@ -93,7 +101,7 @@ async function initializeDatabase() {
         await db.authenticate();
         console.log('Database connection established successfully.');
         
-        await db.sync({ force: false });
+        await db.sync({ force: false }); // change to true if you want to reset DB
         console.log('Database synchronized successfully.');
     } catch (error) {
         console.error('Unable to connect to database:', error);
